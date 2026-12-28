@@ -34,3 +34,5 @@ Run `gradlew build` with Java 21. Client rendering and multiplayer compatibility
 require an in-game test. This port is a work in progress.
 
 AI tools assisted with compatibility changes and documentation.
+The separate listing icon was generated with an AI-assisted drawing script
+in `tools/generate_listing_icon.py` using Pillow.
