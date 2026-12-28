@@ -1,0 +1,23 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def harness = new File(project.projectDir, "test-harness")
+    def compile = project.tasks.register("compileSmokeHarness", JavaCompile) {
+        dependsOn project.tasks.named("classes")
+        source = project.fileTree(new File(harness, "src"))
+        classpath = project.sourceSets.main.compileClasspath + project.sourceSets.main.output
+        destinationDirectory = project.layout.buildDirectory.dir("smoke-harness-classes")
+        options.release = 21
+        options.encoding = "UTF-8"
+    }
+    def jar = project.tasks.register("smokeHarnessJar", Jar) {
+        dependsOn compile
+        from(compile.flatMap { it.destinationDirectory })
+        from(new File(harness, "resources"))
+        archiveFileName = "tpm-smoke.jar"
+        destinationDirectory = project.layout.buildDirectory.dir("smoke-harness")
+    }
+    project.tasks.named("runClient") {
+        dependsOn jar
+        jvmArgs "-Dfabric.addMods=" + jar.get().archiveFile.get().asFile.absolutePath
+    }
+}

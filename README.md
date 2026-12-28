@@ -30,8 +30,14 @@ Based on upstream revision `b7ac2a572c03456b17dafdd273944e7502f32470`.
 
 ## Verification
 
-Run `gradlew build` with Java 21. Client rendering and multiplayer compatibility
-require an in-game test. This port is a work in progress.
+Run `gradlew build` with Java 21. An isolated Fabric 1.21.1 client smoke test
+created a temporary single-player world, equipped synthetic maps in both hands,
+and rendered both HUD maps in third person. Multiplayer and other mod
+combinations remain untested.
+
+The optional smoke harness can be built with
+`gradlew runClient --init-script test-harness/smoke.init.gradle`.
+Run it in a separate test environment because it creates a local test world.
 
 AI tools assisted with compatibility changes and documentation.
 The separate listing icon was generated with an AI-assisted drawing script

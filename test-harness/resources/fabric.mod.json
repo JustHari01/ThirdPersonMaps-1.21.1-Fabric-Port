@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "tpm_smoke",
+  "version": "1.0.0",
+  "name": "Third Person Maps isolated smoke harness",
+  "environment": "client",
+  "entrypoints": {"client": ["smoke.ThirdPersonMapsSmoke"]},
+  "depends": {"fabricloader": "*", "fabric-api": "*", "minecraft": "1.21.1"}
+}
