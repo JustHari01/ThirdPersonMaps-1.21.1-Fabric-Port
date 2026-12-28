@@ -1,44 +1,36 @@
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/17690401/209392408-4ca02c99-e13b-466a-b790-5d1d9ed45dcb.png">
-  </br></br>
-  Render those pesky Minecraft Maps in everyone's favorite perspective: third person. #thirdpersongang
-  </br></br>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://i.imgur.com/Ol1Tcf8.png" width="149" height="50" title="Fabric API" alt="Fabric API"></a>
-  </br></br>
-  <a href="https://www.curseforge.com/minecraft/mc-mods/third-person-maps"><img alt="Curseforge" src="https://cf.way2muchnoise.eu/full_431171_downloads.svg"></a> <a href="https://modrinth.com/mod/third-person-maps"><img alt="Modrinth" src="https://img.shields.io/modrinth/dt/third-person-maps?label=Modrinth%20Downloads"></a> <a href="https://github.com/Pepperoni-Jabroni/ThirdPersonMaps"><img alt="GitHub" src="https://img.shields.io/github/downloads/Pepperoni-Jabroni/ThirdPersonMaps/total?label=Downloads&logo=github"></a>
-</p>
+# Third Person Maps (UNOFFICIAL)
 
-## 📖 About
-This is a **client-side mod**. All you have to do is simply hold a Map & be in third person! The Map HUD works exactly as you'd expect:
-- Updates in real time
-- Works with non-fully explored Maps
-- Works at any scale
-- Works with both left & right hands
+Fabric 1.21.1 compatibility port of Third Person Maps by Pepperoni__Jabroni__.
+This community port is not affiliated with or endorsed by the original author.
 
-You can force the Map scale in the HUD if you don't like the default size. Please see the file in your config folder.
+## Features
 
-## ⚙️ Config
-The mod is highly configurable and offers in-game config editing with ModMenu. See the current config [options here](https://github.com/Pepperoni-Jabroni/ThirdPersonMaps/blob/main/src/main/java/pepjebs/thirdpersonmaps/config/ThirdPersonMapsConfig.java)!
+- Displays held maps in the HUD while using a third-person camera.
+- Supports maps held in either hand and updates them as the player explores.
+- Configurable map scale and per-hand screen offsets.
 
-## ⛓ Dependencies
-- Required:
-   - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
-   - [Cloth Config](https://www.curseforge.com/minecraft/mc-mods/cloth-config)
-- Optional:
-   - [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu)
+## Requirements
 
-## 📃 Changelog
-Changelogs are available [at the GitHub Releases section](https://github.com/Pepperoni-Jabroni/ThirdPersonMaps/releases)
+Minecraft 1.21.1, Java 21, Fabric Loader, Fabric API and Cloth Config are required.
+Mod Menu is optional and provides an in-game configuration screen.
 
-## 📸 Media
-## Standard Map First Person
-![](https://i.imgur.com/pW9xYq6.png)
+## Source and license
 
-## Map Rendering in Third Person
-![](https://i.imgur.com/r20ej6f.png)
+Upstream: https://github.com/Pepperoni-Jabroni/ThirdPersonMaps
+Port source: https://github.com/JustHari01/ThirdPersonMaps-1.21.1-Fabric-Port
 
-## Works in Left Hand too
-![](https://i.imgur.com/JzYEEdy.png)
+The upstream source and artwork remain credited to their original author.
+The included GPL version 3 license applies to this port. See LICENSE.
 
-## Plays nice with Potion Effects & Map Exploration
-![](https://i.imgur.com/pZEkG7Q.png)
+## Port changes
+
+2026-12-28: Updated the Fabric build and dependencies for Minecraft 1.21.1,
+adjusted client-only metadata and HUD initialization, and added port attribution.
+Based on upstream revision `b7ac2a572c03456b17dafdd273944e7502f32470`.
+
+## Verification
+
+Run `gradlew build` with Java 21. Client rendering and multiplayer compatibility
+require an in-game test. This port is a work in progress.
+
+AI tools assisted with compatibility changes and documentation.

@@ -2,33 +2,37 @@
   "schemaVersion": 1,
   "id": "third_person_maps",
   "version": "${version}",
-
-  "name": "Third Person Maps",
+  "name": "Third Person Maps (UNOFFICIAL)",
   "description": "Render those pesky Maps in Third Person",
   "authors": [
     "Pepperoni__Jabroni__"
   ],
   "contact": {
     "homepage": "https://www.curseforge.com/minecraft/mc-mods/third-person-maps",
-    "sources": "https://github.com/Pepperoni-Jabroni/ThirdPersonMaps",
-    "issues": "https://github.com/Pepperoni-Jabroni/ThirdPersonMaps/issues"
+    "sources": "https://github.com/JustHari01/ThirdPersonMaps-1.21.1-Fabric-Port",
+    "issues": "https://github.com/JustHari01/ThirdPersonMaps-1.21.1-Fabric-Port/issues"
   },
-
-  "license": "GPL-3.0",
-
-  "environment": "*",
+  "license": "GPL-3.0-only",
+  "environment": "client",
   "entrypoints": {
-    "client": ["pepjebs.thirdpersonmaps.client.ThirdPersonMapsClient"],
-    "modmenu": ["pepjebs.thirdpersonmaps.config.ThirdPersonMapsModMenuApiImpl"]
+    "client": [
+      "pepjebs.thirdpersonmaps.client.ThirdPersonMapsClient"
+    ],
+    "modmenu": [
+      "pepjebs.thirdpersonmaps.config.ThirdPersonMapsModMenuApiImpl"
+    ]
   },
   "mixins": [
     "thirdpersonmaps.mixins.json"
   ],
-
   "depends": {
-    "fabricloader": ">=0.15.11",
-    "fabric": "*",
-    "minecraft": ["1.21"],
-    "java": ">=21"
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }

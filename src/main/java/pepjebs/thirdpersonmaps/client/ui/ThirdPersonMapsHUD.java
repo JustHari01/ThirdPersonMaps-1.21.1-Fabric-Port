@@ -22,8 +22,8 @@ public class ThirdPersonMapsHUD {
 
     private static final Identifier MAP_CHKRBRD =
             Identifier.of("third_person_maps:textures/gui/hud/map_background.png");
-    private static MinecraftClient client;
-    private static MapRenderer mapRenderer;
+    private final MinecraftClient client;
+    private final MapRenderer mapRenderer;
 
     public ThirdPersonMapsHUD() {
         client = MinecraftClient.getInstance();
@@ -43,7 +43,7 @@ public class ThirdPersonMapsHUD {
     }
 
     private boolean shouldDraw(MinecraftClient client) {
-        if (client.player == null) return false;
+        if (client.player == null || client.options.hudHidden) return false;
         return client.options.getPerspective() != Perspective.FIRST_PERSON
                 && !client.getDebugHud().shouldShowDebugHud();
     }
@@ -57,7 +57,7 @@ public class ThirdPersonMapsHUD {
         ThirdPersonMapsConfig conf = AutoConfig.getConfigHolder(ThirdPersonMapsConfig.class).getConfig();
 
         // Draw map background
-        int mapScaling = (int) Math.floor(conf.forceMapScaling / 100.0 * client.getWindow().getScaledHeight());
+        int mapScaling = Math.max(1, (int) Math.floor(conf.forceMapScaling / 100.0 * client.getWindow().getScaledHeight()));
         String anchorLocation = "UpperRight";
         if (isLeft) {
             anchorLocation = "UpperLeft";
